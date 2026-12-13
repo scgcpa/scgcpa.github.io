@@ -1,249 +1,588 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SCGCPA • Power BI Automation</title>
-  <meta name="description" content="CPA specializing in automating accounting & risk reporting with Power BI, Power Query (M), SQL, and Python. I replace manual Excel/PowerPoint packs with self‑service dashboards (75–90% faster)."/>
-  <meta name="theme-color" content="#0f172a" />
-  <!-- Open Graph -->
-  <meta property="og:title" content="SCGCPA - Power BI Automation" />
-  <meta property="og:description" content="I replace manual Excel/PowerPoint reporting with self‑service Power BI systems (75–90% faster)." />
-  <meta property="og:type" content="website" />
-  <style>
-    :root{
-      --bg:#0b1020; /* deep slate */
-      --bg-soft:#111936;
-      --card:#0e1630;
-      --text:#e8edf7;
-      --muted:#9fb2d1;
-      --brand:#6dd3ff; /* accent */
-      --brand-2:#a0e9a5; /* secondary accent */
-      --ring: rgba(109,211,255,.45);
-      --shadow: 0 10px 30px rgba(0,0,0,.35);
-      --radius:24px;
-    }
-    html{scroll-behavior:smooth}
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      background: radial-gradient(1200px 800px at 20% -10%, #14224b 0%, transparent 60%),
-                  radial-gradient(1000px 600px at 90% 10%, #0c1a36 0%, transparent 50%),
-                  var(--bg);
-      color:var(--text);
-      line-height:1.6;
-    }
-    a{color:var(--brand); text-decoration:none}
-    a:hover{text-decoration:underline}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SCGCPA | Risk Reporting and BI</title>
+<meta name="description" content="CPA who rebuilds manual Excel and PowerPoint reporting as self-service Power BI and automated SQL and Python pipelines. Includes a live risk and controls dashboard on synthetic data." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#f0eee8; --line:#dedad0; --line-soft:#ebe8e0;
+  --ink:#16191f; --ink-2:#4a4f59; --ink-3:#6d7280; --accent:#1757ac; --accent-soft:#e4edf8;
+  --series-1:#257de0; --series-2:#f47230;
+  --sev-high:#1757ac; --sev-med:#338ced; --sev-low:#84b9f3;
+  --good:#0aac23; --warning:#fbb315; --critical:#dc3c3d; --good-ink:#006c10; --crit-ink:#b42324;
+  --grid:#e6e3da; --shadow:0 1px 2px rgba(22,25,31,.05),0 6px 24px rgba(22,25,31,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111317; --surface:#191b20; --surface-2:#20232a; --line:#2e323a; --line-soft:#252830;
+    --ink:#eceef2; --ink-2:#b4b9c4; --ink-3:#8a909c; --accent:#7fb4f5; --accent-soft:#1c2a3d;
+    --series-1:#338ced; --series-2:#e76624;
+    --sev-high:#b6d5f8; --sev-med:#519ced; --sev-low:#1b64be;
+    --good-ink:#5fd46f; --crit-ink:#f08283;
+    --grid:#2a2e36; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111317; --surface:#191b20; --surface-2:#20232a; --line:#2e323a; --line-soft:#252830;
+  --ink:#eceef2; --ink-2:#b4b9c4; --ink-3:#8a909c; --accent:#7fb4f5; --accent-soft:#1c2a3d;
+  --series-1:#338ced; --series-2:#e76624;
+  --sev-high:#b6d5f8; --sev-med:#519ced; --sev-low:#1b64be;
+  --good-ink:#5fd46f; --crit-ink:#f08283;
+  --grid:#2a2e36; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.num,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 28px}}
 
-    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-soft)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+.mark i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--ink);color:var(--bg);font:600 12px "IBM Plex Mono",monospace;font-style:normal;letter-spacing:0}
+.top nav{display:flex;align-items:center;gap:4px}
+.top nav a{color:var(--ink-2);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+.top nav a:hover{background:var(--surface-2);color:var(--ink)}
+.top nav a.btn{background:var(--ink);color:var(--bg);font-weight:600}
+.top nav a.show-sm{display:none}
+@media(max-width:600px){.top nav a.hide-sm{display:none}.top nav a.show-sm{display:inline}}
 
-    /* Header */
-    .skip{position:absolute; left:-9999px}
-    .skip:focus{left:16px; top:16px; background:var(--card); color:var(--text); padding:10px 14px; border-radius:12px}
+/* hero */
+.hero{padding:56px 0 40px;display:grid;gap:36px}
+@media(min-width:900px){.hero{grid-template-columns:1.25fr .9fr;align-items:end;padding:88px 0 56px}}
+.eyebrow{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+h1{font-size:clamp(32px,5.2vw,54px);line-height:1.07;letter-spacing:-.02em;margin:0 0 18px;font-weight:600}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(17px,2vw,19px);color:var(--ink-2);max-width:620px;margin:0}
+.ledger{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 20px;box-shadow:var(--shadow)}
+.ledger h2{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 4px}
+.ledger dl{margin:0}
+.ledger div{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.ledger div:first-child{border-top:0}
+.ledger dt{flex:1;color:var(--ink-2);font-size:14px}
+.ledger dd{margin:0;font:500 24px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
-    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(10px); background:linear-gradient(0deg,rgba(11,16,32,.65),rgba(11,16,32,.65)); border-bottom:1px solid rgba(255,255,255,.06)}
-    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
-    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.5px}
-    .logo{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--brand),#7aa6ff)}
-    .logo svg{filter:drop-shadow(0 4px 10px rgba(109,211,255,.35))}
-    nav ul{display:flex; gap:18px; list-style:none; margin:0; padding:0}
-    nav a{padding:8px 10px; border-radius:12px}
-    nav a:hover{background:rgba(255,255,255,.06); text-decoration:none}
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:58px}
+.sec-head{display:grid;gap:8px;margin-bottom:28px}
+@media(min-width:900px){.sec-head{grid-template-columns:280px 1fr;gap:28px;align-items:baseline}}
+.sec-head h2{font-size:26px;letter-spacing:-.01em;margin:0;font-weight:600}
+.sec-head p{margin:0;color:var(--ink-2);max-width:640px}
 
-    /* Buttons */
-    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; background:linear-gradient(180deg,#79d9ff,#3aa5e8); color:#06121a; font-weight:700; border:0; cursor:pointer; box-shadow:0 8px 20px rgba(58,165,232,.35)}
-    .btn.secondary{background:linear-gradient(180deg,#b1f0b6,#6fcf97); box-shadow:0 8px 20px rgba(111,207,151,.28)}
-    .btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.14)}
-    .btn:hover{transform:translateY(-1px)}
+/* work list */
+.work{display:grid;gap:0;border-top:1px solid var(--line)}
+.item{display:grid;gap:10px;padding:24px 0;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.item{grid-template-columns:280px 1fr;gap:28px}}
+.item .meta .n{font:500 12px "IBM Plex Mono",monospace;color:var(--ink-3)}
+.item h3{margin:4px 0 6px;font-size:19px;line-height:1.3}
+.item .where{font-size:13px;color:var(--ink-3)}
+.item .result{display:inline-block;margin-top:10px;font:500 13px "IBM Plex Mono",monospace;background:var(--accent-soft);color:var(--accent);padding:3px 9px;border-radius:6px}
+.ba{display:grid;gap:10px;margin:0}
+@media(min-width:640px){.ba{grid-template-columns:repeat(3,1fr);gap:20px}}
+.ba dt{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.ba dd{margin:0;color:var(--ink-2);font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tools span{font:12px "IBM Plex Mono",monospace;color:var(--ink-2);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
 
-    /* Hero */
-    .hero{padding:72px 0 32px}
-    .hero h1{font-size:clamp(30px,5vw,48px); line-height:1.1; margin:0 0 12px}
-    .sub{font-size:clamp(16px,2.2vw,20px); color:var(--muted); max-width:760px}
-    .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
-    .tagrow{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0}
-    .tag{display:inline-flex; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.06); color:#d7e6ff; font-size:13px; border:1px solid rgba(255,255,255,.08)}
+/* demo */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+@media(min-width:720px){.demo{padding:24px}}
+.demo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.demo-bar h3{margin:0;font-size:17px}
+.demo-bar .sub{font-size:13px;color:var(--ink-3)}
+.filter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:7px 30px 7px 10px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;margin:18px 0}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.kpis{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:720px){#r-kpis{grid-template-columns:repeat(4,1fr)!important}}
+.kpi{background:var(--surface);padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--ink-3);line-height:1.3;min-height:2.6em}
+.kpi .v{font:500 26px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:4px}
+.kpi .d{font-size:12px;color:var(--ink-3)}
+.charts{display:grid;gap:18px}
+@media(min-width:900px){.charts{grid-template-columns:1fr 1fr}}
+.chart{border:1px solid var(--line-soft);border-radius:12px;padding:14px 14px 10px;position:relative;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:600}
+.chart .cap{font-size:12px;color:var(--ink-3);margin:2px 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend i.ln{height:2px;width:14px;border-radius:2px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:11px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink-3)}
+svg .val{fill:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:11px}
+svg .lab{fill:var(--ink-2);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.45;padding:7px 9px;border-radius:7px;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 10px));transition:opacity .1s;z-index:5}
+.tip b{font-family:"IBM Plex Mono",monospace;font-weight:500}
+details.tbl{margin-top:6px}
+details.tbl summary{cursor:pointer;font-size:12px;color:var(--ink-3)}
+details.tbl table{border-collapse:collapse;font-size:12px;margin-top:6px;width:100%}
+details.tbl th,details.tbl td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--line-soft)}
+details.tbl th:first-child,details.tbl td:first-child{text-align:left}
+details.tbl td{font-family:"IBM Plex Mono",monospace}
+.status-row{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px;color:var(--ink-2)}
+.status-row .ico{font-weight:700;margin-right:4px}
+.note{font-size:13px;color:var(--ink-3);margin:14px 0 0}
 
-    /* Sections */
-    section{padding:56px 0; border-top:1px solid rgba(255,255,255,.06)}
-    h2{font-size:28px; margin:0 0 18px}
-    .grid{display:grid; gap:18px}
-    @media(min-width:820px){ .grid.cols-3{grid-template-columns:repeat(3,1fr)} .grid.cols-2{grid-template-columns:repeat(2,1fr)} }
+/* pipeline */
+.pipe{display:grid;gap:12px;counter-reset:s}
+@media(min-width:900px){.pipe{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.step .s{font:500 12px "IBM Plex Mono",monospace;color:var(--accent)}
+.step h3{margin:4px 0 6px;font-size:16px}
+.step p{margin:0 0 10px;font-size:14px;color:var(--ink-2)}
+.step a{font:13px "IBM Plex Mono",monospace;text-decoration:none}
+.step a:hover{text-decoration:underline}
+@media(min-width:900px){.step:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:1px;background:var(--line)}}
+.checks{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.checks table{width:100%;border-collapse:collapse;font-size:14px}
+.checks th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 14px;background:var(--surface-2)}
+.checks td{padding:9px 14px;border-top:1px solid var(--line-soft);color:var(--ink-2)}
+.checks td.r{text-align:right;font-family:"IBM Plex Mono",monospace}
+.pill{font:500 12px "IBM Plex Mono",monospace;white-space:nowrap}
+.pill.pass{color:var(--good-ink)} .pill.fail{color:var(--crit-ink)}
+@media(max-width:640px){.checks .desc{display:none}}
 
-    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
-    .card h3{margin:6px 0 8px; font-size:20px}
-    .metric{display:inline-block; font-weight:800; letter-spacing:.3px; padding:4px 10px; border-radius:999px; background:rgba(109,211,255,.12); color:#b9ecff; border:1px solid var(--ring)}
+/* reconciliation */
+.recon-grid{display:grid;gap:18px}
+@media(min-width:960px){.recon-grid{grid-template-columns:1fr 1fr}}
+.panel{border:1px solid var(--line-soft);border-radius:12px;padding:14px;min-width:0}
+.panel h4{margin:0;font-size:14px;font-weight:600}
+.panel .cap{font-size:12px;color:var(--ink-3);margin:2px 0 10px}
+.exc{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+.exc th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+.exc td{padding:7px 6px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-2)}
+.exc td.r,.exc th.r{text-align:right;white-space:nowrap}
+.exc td.r{font-family:"IBM Plex Mono",monospace}
+.exc .act{display:block;font-size:12px;color:var(--ink-3)}
+.stmt{width:100%;border-collapse:collapse;font-size:14px}
+.stmt td{padding:5px 0;color:var(--ink-2)}
+.stmt td.r{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.stmt tr.head td{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:14px}
+.stmt tr.head:first-child td{padding-top:0}
+.stmt tr.sub td{color:var(--ink);font-weight:600;border-top:1px solid var(--ink-3)}
+.stmt tr.sub td.r{border-bottom:3px double var(--ink-3)}
+.stmt tr.diff td{padding-top:14px;color:var(--ink);font-weight:600}
+.tie{display:inline-flex;align-items:center;gap:6px;font:500 13px "IBM Plex Mono",monospace;color:var(--good-ink);margin-top:12px}
+.files{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font:13px "IBM Plex Mono",monospace}
+.files a{text-decoration:none}.files a:hover{text-decoration:underline}
 
-    .case h3{margin-top:0}
-    .split{display:grid; gap:16px}
-    @media(min-width:820px){ .split{grid-template-columns:1.2fr .8fr} }
-
-    .pill-list{display:flex; flex-wrap:wrap; gap:8px}
-    .pill{padding:6px 10px; border:1px solid rgba(255,255,255,.14); border-radius:999px; font-size:13px; color:#dcedff; background:rgba(255,255,255,.04)}
-
-    .note{color:var(--muted); font-size:14px}
-
-    /* Footer */
-    footer{padding:38px 0; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
-
-    /* Small utilities */
-    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
-    .center{display:flex; align-items:center; justify-content:center}
-  </style>
+/* skills */
+.skills{display:grid;gap:22px}
+@media(min-width:720px){.skills{grid-template-columns:repeat(2,1fr)}}
+.skills h3{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.skills p{margin:0;color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--ink-3)}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <!-- spark icon -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#02101a" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2l2.4 5.2L20 9.2l-5 3.3L16 18l-4-2.7L8 18l1-5.5-5-3.3 5.6-2L12 2z"/>
-          </svg>
-        </div>
-        <span>SCGCPA</span>
-      </div>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="#wins">Wins</a></li>
-          <li><a href="#cases">Case Studies</a></li>
-          
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-          
-        </ul>
-      </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><i>SCG</i>SCGCPA</a>
+    <nav aria-label="Sections">
+      <a href="#work" class="hide-sm">Work</a>
+      <a href="#demo" class="hide-sm">Dashboard</a>
+      <a href="#recon" class="hide-sm">Reconciliation</a>
+      <a href="#demo" class="show-sm">Demos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">CPA &middot; Risk reporting &middot; BI automation</p>
+      <h1>Manual reporting, rebuilt as <em>self-service data</em>.</h1>
+      <p class="lede">CPA with 10+ years across accounting, tax, banking risk reporting, and data analytics. I build the pipeline, the model, and the dashboard, and I know the accounting and controls behind the numbers.</p>
     </div>
-  </header>
+    <aside class="ledger" aria-label="Results at a glance">
+      <h2>Results at a glance</h2>
+      <dl>
+        <div><dt>Recurring reporting time, firm-wide risk dashboards</dt><dd>&minus;75%</dd></div>
+        <div><dt>Manual effort, reporting and reconciliations</dt><dd>&minus;90%</dd></div>
+        <div><dt>Hours saved a month, across 10+ reports</dt><dd>40+</dd></div>
+        <div><dt>Dashboard users across 5+ business lines</dt><dd>100+</dd></div>
+      </dl>
+    </aside>
+  </div>
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <h1>I replace manual Excel/PowerPoint reporting with self‑service <span style="background:linear-gradient(90deg,#79d9ff,#a0e9a5); -webkit-background-clip:text; background-clip:text; color:transparent">Power BI</span> systems.</h1>
-        <p class="sub">CPA with 10 years across accounting, audit/tax, and banking analytics. I use Power BI, Power Query (M), DAX, SQL, and Python to automate accounting & risk reporting. Typical outcome: **75–90%** cycle‑time reduction with fewer manual errors.</p>
-        <div class="cta">
-          <a class="btn" href="automation-wins.pdf" target="_blank" rel="noopener">View 1‑page Automation Wins (PDF)</a>
-          <a class="btn ghost" href="#contact">Contact</a>
-        </div><div class="tagrow" aria-label="Key tools">
-          <span class="tag">Power BI</span><span class="tag">Power Query (M)</span><span class="tag">DAX</span><span class="tag">SQL</span><span class="tag">Python (Pandas/NumPy)</span><span class="tag">RCSA / Issue Mgmt</span><span class="tag">Regulatory Reporting</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- WINS -->
-    <section id="wins">
-      <div class="container">
-        <h2>Automation Wins</h2>
-        <div class="grid cols-3">
-          <article class="card">
-            <span class="metric">~75% faster</span>
-            <h3>Monthly risk pack → Power BI</h3>
-            <p>Migrated legacy Excel/PowerPoint packs to a governed Power BI model (SQL + DAX). Enabled leadership and control owners to self‑serve; reduced reconciliation churn and manual copy‑paste.</p>
-            <div class="pill-list"><span class="pill">SQL</span><span class="pill">DAX</span><span class="pill">Row‑level security</span></div>
-          </article>
-          <article class="card">
-            <span class="metric">~90% fewer hours</span>
-            <h3>Weekly & monthly assessments</h3>
-            <p>Automated assessments across LOBs using Python + Power Query with parameterized templates and scheduled refresh; standardized calculations and audit‑ready outputs.</p>
-            <div class="pill-list"><span class="pill">Python</span><span class="pill">Power Query</span><span class="pill">Scheduled refresh</span></div>
-          </article>
-          <article class="card">
-            <span class="metric">Real‑time visibility</span>
-            <h3>RCSA / Issue Management</h3>
-            <p>Built executive dashboards to track issues, corrective actions, and controls health; eliminated ad‑hoc extracts and manual slide builds.</p>
-            <div class="pill-list"><span class="pill">Data modeling</span><span class="pill">Measure standardization</span><span class="pill">Governance</span></div>
-          </article>
-        </div>
-        <p class="note">All examples are anonymized and use synthetic data for demonstration only.</p>
-      </div>
-    </section>
-
-    <!-- CASE STUDIES -->
-    <section id="cases">
-      <div class="container">
-        <h2>Case Studies</h2>
-        <div class="grid cols-2">
-          <article class="card case">
-            <h3>01 — Executive Risk Dashboard</h3>
-            <p><strong>Before:</strong> Monthly 80‑slide deck with manual Excel pivots and screenshots.
-            <br><strong>After:</strong> Central star‑schema model + DAX measures; PBIX with leadership views & RLS.
-            <br><strong>Impact:</strong> Cycle time cut ~75%; error rate dropped; 120+ users self‑serve.</p>
-            <div class="pill-list"><span class="pill">SQL</span><span class="pill">Power Query</span><span class="pill">DAX</span><span class="pill">Row‑level security</span></div>
-          </article>
-          <article class="card case">
-            <h3>02 — Assessments Automation</h3>
-            <p><strong>Before:</strong> Weekly CSV merges and spreadsheet macros across multiple LOBs.
-            <br><strong>After:</strong> Parameterized Power Query pipelines; Python for pre‑processing; scheduled refresh.
-            <br><strong>Impact:</strong> ~90% manual hours eliminated; standardized outputs for audit & compliance.</p>
-            <div class="pill-list"><span class="pill">Power Query</span><span class="pill">Python</span><span class="pill">Data validation</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DEMO -->
-    
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="container">
-        <h2>Skills & Tools</h2>
-        <div class="card">
-          <div class="pill-list">
-            <span class="pill">Power BI</span>
-            <span class="pill">Power Query (M)</span>
-            <span class="pill">DAX</span>
-            <span class="pill">SQL</span>
-            <span class="pill">Python (Pandas/NumPy)</span>
-            <span class="pill">Data Modeling</span>
-            <span class="pill">ETL</span>
-            <span class="pill">RCSA</span>
-            <span class="pill">Issue Management</span>
-            <span class="pill">Internal Controls</span>
-            <span class="pill">Regulatory Reporting</span>
-            <span class="pill">VBA</span>
-            <span class="pill">Advanced Excel</span>
-            <span class="pill">SSMS</span>
-            <span class="pill">SSIS (basic)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="container">
-        <h2>Contact</h2>
-        <div class="card">
-          <h3>Reach out</h3>
-          <p>Email works best. I’m open to fully remote roles where Power BI/Power Query &amp; SQL are core.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <small>© <span id="year"></span> SCGCPA • Built for recruiters & hiring teams. <span class="note">(This site contains no tracking.)</span></small>
+  <section id="work">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Employers and internal data are left out on purpose. Each of these is real work. The two live demos below rebuild items 01 and 02 on synthetic data.</p>
     </div>
-  </footer>
+    <div class="work">
+      <article class="item">
+        <div class="meta"><span class="n">01</span><h3>Executive risk dashboards</h3><span class="where">Bank, risk reporting</span></div>
+        <div>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>A monthly 40+ slide deck built from manual Excel pivots and screenshots.</dd></div>
+            <div><dt>After</dt><dd>A star-schema Power BI model on SQL with DAX measures and row-level security. Near real-time views of issues, actions, and controls.</dd></div>
+            <div><dt>Result</dt><dd>Fewer manual errors, and 100+ users across 5+ business lines serving themselves.</dd></div>
+          </dl>
+          <span class="result">Recurring reporting time &minus;75%</span>
+          <div class="tools"><span>SQL</span><span>Power Query</span><span>DAX</span><span>Row-level security</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="meta"><span class="n">02</span><h3>Reporting and reconciliation automation</h3><span class="where">Bank, risk and product analytics</span></div>
+        <div>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>Weekly and monthly reports and reconciliations rebuilt by hand.</dd></div>
+            <div><dt>After</dt><dd>SQL, Python, and VBA pipelines feeding Power BI and Excel on scheduled refresh.</dd></div>
+            <div><dt>Result</dt><dd>40+ hours a month back, across 10+ reports.</dd></div>
+          </dl>
+          <span class="result">Manual effort &minus;90%</span>
+          <div class="tools"><span>SQL</span><span>Python</span><span>VBA</span><span>Scheduled refresh</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="meta"><span class="n">03</span><h3>RSA Archer to Python pipeline</h3><span class="where">Bank, risk reporting</span></div>
+        <div>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>A manual Archer-to-Excel process with hundreds of steps and no database.</dd></div>
+            <div><dt>After</dt><dd>A Python pipeline feeding Power BI, with standard self-service views replacing ad hoc requests.</dd></div>
+            <div><dt>Result</dt><dd>The rework is gone, across multiple lines of business.</dd></div>
+          </dl>
+          <div class="tools"><span>Python (Pandas)</span><span>ETL</span><span>Power BI</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="meta"><span class="n">04</span><h3>Board Risk Committee reporting</h3><span class="where">Bank, risk reporting</span></div>
+        <div>
+          <dl class="ba">
+            <div><dt>What</dt><dd>Recurring issues, actions, and controls reporting for Board Risk Committee materials.</dd></div>
+            <div><dt>For</dt><dd>Directors and senior leadership.</dd></div>
+            <div><dt>Result</dt><dd>One consolidated view of firm-wide risk.</dd></div>
+          </dl>
+          <div class="tools"><span>Issue management</span><span>RCSA</span><span>Controls</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="meta"><span class="n">05</span><h3>First consolidated financials, six entities</h3><span class="where">RV park operator, part-time</span></div>
+        <div>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>Six parks in multiple states with separate books and no consolidated view.</dd></div>
+            <div><dt>After</dt><dd>Monthly consolidated financials from QuickBooks and Excel exports with VBA, for owners, the management company, and lenders.</dd></div>
+            <div><dt>Result</dt><dd>Books closed within 5 days of month end.</dd></div>
+          </dl>
+          <div class="tools"><span>QuickBooks</span><span>VBA</span><span>Month-end close</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="meta"><span class="n">06</span><h3>Issue management and RCSA data</h3><span class="where">Bank, subject matter expert</span></div>
+        <div>
+          <dl class="ba">
+            <div><dt>Role</dt><dd>Subject matter expert for issue-management and RCSA data.</dd></div>
+            <div><dt>Work</dt><dd>Requirements and metrics; SAS, SQL, and Python logic validated against source data.</dd></div>
+            <div><dt>Also</dt><dd>Trained managers and staff, and led UAT for pre-production analytics products.</dd></div>
+          </dl>
+          <div class="tools"><span>Requirements</span><span>Data validation</span><span>UAT</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <!-- Schema.org for basic discoverability -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "SCGCPA",
-    "jobTitle": "Accounting Data Analyst (CPA)",
-    "knowsAbout": ["Power BI","Power Query","DAX","SQL","Python","RCSA","Issue Management","Regulatory Reporting","Internal Controls"]
+  <section id="demo">
+    <div class="sec-head">
+      <h2>Live demo: risk dashboard</h2>
+      <p>A risk and controls dashboard on synthetic issue-management data, built the way I build them at work: validated source data, a star-schema model, and one set of measure definitions. Pick a business line to see what that owner would see under row-level security.</p>
+    </div>
+    <div class="demo" id="dash">
+      <div class="demo-bar">
+        <div><h3>Issues and controls</h3><div class="sub">Synthetic data, as of <span id="asof" class="num"></span></div></div>
+        <label class="filter">Business line <select id="bl" aria-label="Business line"></select></label>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="charts">
+        <div class="chart" id="c-trend"><h4>Issues opened and closed</h4><p class="cap">Last 12 months, count per month</p>
+          <div class="legend"><span><i class="ln" style="background:var(--series-1)"></i>Opened</span><span><i class="ln" style="background:var(--series-2)"></i>Closed</span></div>
+          <div class="plot"></div><details class="tbl"><summary>View as table</summary><div class="t"></div></details></div>
+        <div class="chart" id="c-aging"><h4>Open issues by age</h4><p class="cap">Days since opened, stacked by severity</p>
+          <div class="legend sev"></div><div class="plot"></div><details class="tbl"><summary>View as table</summary><div class="t"></div></details></div>
+        <div class="chart" id="c-lines"><h4>Open issues by business line</h4><p class="cap">Stacked by severity. The selected line is highlighted.</p>
+          <div class="legend sev"></div><div class="plot"></div><details class="tbl"><summary>View as table</summary><div class="t"></div></details></div>
+        <div class="chart" id="c-ctl"><h4>Control test results</h4><p class="cap">Latest test per control (RCSA)</p>
+          <div class="plot"></div><div class="status-row"></div><details class="tbl"><summary>View as table</summary><div class="t"></div></details></div>
+      </div>
+      <p class="note">All data is generated. No real bank, person, or record is represented.</p>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="sec-head">
+      <h2>How the dashboard is built</h2>
+      <p>Four small scripts, run in order. The same measure definitions drive the Power BI model and this page, so every number reconciles.</p>
+    </div>
+    <div class="pipe">
+      <div class="step"><span class="s">01 &middot; Generate</span><h3>Synthetic source data</h3><p>Issues, corrective actions, and RCSA controls as a star schema, with a few rows broken on purpose, like any real extract.</p><a href="risk-controls-dashboard/generate_data.py">generate_data.py</a></div>
+      <div class="step"><span class="s">02 &middot; Validate</span><h3>SQL data quality checks</h3><p>Loads the extract into SQLite, runs every check, and quarantines bad rows with an exception report.</p><a href="risk-controls-dashboard/checks.sql">checks.sql</a></div>
+      <div class="step"><span class="s">03 &middot; Model</span><h3>Star schema and DAX</h3><p>Relationships, measures, and a row-level security role by business line.</p><a href="risk-controls-dashboard/powerbi/measures.dax">measures.dax</a></div>
+      <div class="step"><span class="s">04 &middot; Publish</span><h3>This dashboard</h3><p>Pre-aggregated with the same definitions, so the page needs no server and holds no raw rows.</p><a href="risk-controls-dashboard/build_site_data.py">build_site_data.py</a></div>
+    </div>
+    <div class="checks">
+      <table>
+        <thead><tr><th>Check</th><th class="desc">What it catches</th><th style="text-align:right">Exceptions</th><th>Result</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table>
+    </div>
+    <p class="note">Full write-up: <a href="risk-controls-dashboard/README.md">README</a>.</p>
+  </section>
+
+  <section id="recon">
+    <div class="sec-head">
+      <h2>Live demo: bank reconciliation</h2>
+      <p>One month of cash activity: the general ledger against the bank statement. Three matching passes clear the routine lines. Everything left gets a reason, a next step, and a line on the bank reconciliation, which has to tie to zero.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-bar">
+        <div><h3>Cash reconciliation</h3><div class="sub">Synthetic data, <span id="r-period"></span></div></div>
+      </div>
+      <div class="kpis" id="r-kpis" style="grid-template-columns:repeat(2,1fr)"></div>
+      <div class="recon-grid">
+        <div class="panel" id="r-pass">
+          <h4>Lines cleared by each pass</h4><p class="cap">GL lines matched, most certain pass first</p>
+          <div class="plot"></div>
+          <table class="exc"><thead><tr><th>Left after matching</th><th class="r">Lines</th><th class="r">Amount</th></tr></thead><tbody id="r-exc"></tbody></table>
+        </div>
+        <div class="panel">
+          <h4>Bank reconciliation</h4><p class="cap">As of month end. Negative amounts in parentheses.</p>
+          <table class="stmt"><tbody id="r-stmt"></tbody></table>
+          <div class="tie" id="r-tie"></div>
+        </div>
+      </div>
+      <p class="note" id="r-note"></p>
+      <div class="files">
+        <a href="reconciliation-pipeline/generate_data.py">generate_data.py</a>
+        <a href="reconciliation-pipeline/match_checks.sql">match_checks.sql</a>
+        <a href="reconciliation-pipeline/reconcile.py">reconcile.py</a>
+        <a href="reconciliation-pipeline/score.py">score.py</a>
+        <a href="reconciliation-pipeline/README.md">README</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2><p>What I use day to day.</p></div>
+    <div class="skills">
+      <div><h3>Data and BI</h3><p>Power BI, DAX, Power Query (M), star-schema modeling, row-level security, Tableau, advanced SQL, SSMS, SSIS (basic), Python (Pandas, NumPy), SAS, VBA and Excel, Claude Code.</p></div>
+      <div><h3>Risk and controls</h3><p>Issue management, RCSA, internal controls, board and committee risk reporting, data validation and exception reporting, audit trail and traceability, root-cause analysis.</p></div>
+      <div><h3>Accounting</h3><p>CPA. Month-end close, consolidations, reconciliations, tax, financial reporting. QuickBooks, Intacct, Sage, SAP, Xero.</p></div>
+      <div><h3>Delivery</h3><p>Requirements, Agile stories, UAT and test scenarios, training, ServiceNow, Power Apps, SharePoint.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr"></span> SCGCPA. Demo data is synthetic. No tracking on this site.</div></footer>
+
+<script src="demo-data.js"></script>
+<script src="recon-data.js"></script>
+<script>
+(function(){
+  const D = window.DEMO; if(!D) return;
+  const $ = (s,r=document)=>r.querySelector(s);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs={}, parent) => { const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; };
+  const fmtPct = v => Math.round(v*100) + "%";
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const monLabel = m => MON[+m.slice(5)-1] + " " + m.slice(2,4);
+  const SEV = D.severities, SEVVAR = {High:"--sev-high",Medium:"--sev-med",Low:"--sev-low"};
+  $("#yr").textContent = new Date().getFullYear();
+  $("#asof").textContent = D.as_of;
+
+  // Rounded far end only (4px), anchored square at the baseline.
+  function bar(x,y,w,h,r,dir,round){
+    if(!round || w<=0 || h<=0) return `M${x},${y}h${w}v${h}h${-w}Z`;
+    r = Math.min(r, dir==="up"? Math.min(w/2,h) : Math.min(h/2,w));
+    if(dir==="up") return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`;
+    return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`;
   }
-  </script>
+  function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1)))); for(const m of [1,2,2.5,5,10]) if(m*p>=v) return m*p; return 10*p; }
+  function tip(container){ let t=container.querySelector(".tip"); if(!t){ t=document.createElement("div"); t.className="tip"; t.setAttribute("role","status"); container.appendChild(t);} return t; }
+  function showTip(container, html, x, y){ const t=tip(container); t.innerHTML=html; const w=container.clientWidth; t.style.left=Math.min(Math.max(x,70),w-70)+"px"; t.style.top=y+"px"; t.style.opacity=1; }
+  function hideTip(container){ const t=container.querySelector(".tip"); if(t) t.style.opacity=0; }
+  function table(target, head, rows){ target.innerHTML = "<table><thead><tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</tbody></table>"; }
+  function sevLegend(){ document.querySelectorAll(".legend.sev").forEach(l=>{ l.innerHTML = SEV.map(s=>`<span><i style="background:var(${SEVVAR[s]})"></i>${s}</span>`).join(""); }); }
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  // KPI tiles
+  function kpis(k){
+    const pd = k.open ? k.past_due/k.open : 0;
+    const items = [
+      ["Open issues", k.open, ""],
+      ["Past due issues", k.past_due, fmtPct(pd)+" of open"],
+      ["High severity open", k.high_open, ""],
+      ["Average days open", k.avg_days_open.toFixed(0), "open issues"],
+      ["Closed on time", fmtPct(k.closed_on_time), "last 12 months"],
+      ["Controls effective", fmtPct(k.controls_effective), k.controls+" tested"],
+    ];
+    $("#kpis").innerHTML = items.map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}</div><div class="d">${c||"&nbsp;"}</div></div>`).join("");
+  }
+
+  // Line chart: opened vs closed, last 12 months
+  function trend(s){
+    const box=$("#c-trend"), plot=box.querySelector(".plot"); plot.innerHTML="";
+    const n=12, months=D.months.slice(-n), A=s.opened.slice(-n), B=s.closed.slice(-n);
+    const W=Math.max(plot.clientWidth,280), H=220, m={l:30,r:52,t:10,b:24}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+    const max=niceMax(Math.max(...A,...B,1));
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Line chart of issues opened and closed per month"},plot);
+    const x=i=>m.l+i*(iw/(n-1)), y=v=>m.t+ih-v/max*ih;
+    for(let g=0; g<=4; g++){ const v=max*g/4, yy=y(v); el("line",{x1:m.l,x2:m.l+iw,y1:yy,y2:yy,stroke:css("--grid"),"stroke-width":1},svg); el("text",{x:m.l-6,y:yy+4,"text-anchor":"end"},svg).textContent=Math.round(v); }
+    const step = W<480 ? 3 : 2;
+    months.forEach((mm,i)=>{ if(i%step===(n-1)%step) el("text",{x:x(i),y:H-6,"text-anchor":"middle"},svg).textContent=monLabel(mm); });
+    [[A,"--series-1","Opened"],[B,"--series-2","Closed"]].forEach(([arr,c,name],k)=>{
+      el("path",{d:arr.map((v,i)=>(i?"L":"M")+x(i)+","+y(v)).join(""),fill:"none",stroke:css(c),"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
+      const ly = y(arr[n-1]) + (k===0 ? (A[n-1]>=B[n-1]?-2:10) : (B[n-1]>A[n-1]?-2:10));
+      el("text",{x:x(n-1)+8,y:ly+3,class:"lab"},svg).textContent=name;
+    });
+    const cross=el("line",{y1:m.t,y2:m.t+ih,stroke:css("--ink-3"),"stroke-width":1,opacity:0},svg);
+    const dots=[["--series-1",A],["--series-2",B]].map(([c])=>el("circle",{r:4,fill:css(c),stroke:css("--surface"),"stroke-width":2,opacity:0},svg));
+    const hit=el("rect",{x:m.l-10,y:m.t,width:iw+20,height:ih,fill:"transparent"},svg);
+    const move=e=>{ const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width; const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/(iw/(n-1))))); cross.setAttribute("x1",x(i)); cross.setAttribute("x2",x(i)); cross.setAttribute("opacity",.5);
+      [A,B].forEach((arr,k)=>{ dots[k].setAttribute("cx",x(i)); dots[k].setAttribute("cy",y(arr[i])); dots[k].setAttribute("opacity",1); });
+      showTip(box,`${monLabel(months[i])}<br>Opened <b>${A[i]}</b> &nbsp; Closed <b>${B[i]}</b>`, (x(i))*r.width/W + plot.offsetLeft, y(Math.max(A[i],B[i]))*r.height/H + plot.offsetTop); };
+    hit.addEventListener("pointermove",move); hit.addEventListener("pointerdown",move);
+    hit.addEventListener("pointerleave",()=>{ cross.setAttribute("opacity",0); dots.forEach(d=>d.setAttribute("opacity",0)); hideTip(box); });
+    table(box.querySelector(".t"),["Month","Opened","Closed"],months.map((mm,i)=>[monLabel(mm),A[i],B[i]]));
+  }
+
+  // Stacked columns: aging buckets by severity
+  function aging(s){
+    const box=$("#c-aging"), plot=box.querySelector(".plot"); plot.innerHTML="";
+    const B=D.buckets, tot=B.map((_,j)=>SEV.reduce((a,sv)=>a+s.aging[sv][j],0));
+    const W=Math.max(plot.clientWidth,280), H=220, m={l:30,r:8,t:16,b:24}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+    const max=niceMax(Math.max(...tot,1)), y=v=>v/max*ih;
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Stacked column chart of open issues by age and severity"},plot);
+    for(let g=0; g<=4; g++){ const v=max*g/4, yy=m.t+ih-y(v); el("line",{x1:m.l,x2:m.l+iw,y1:yy,y2:yy,stroke:css("--grid")},svg); el("text",{x:m.l-6,y:yy+4,"text-anchor":"end"},svg).textContent=Math.round(v); }
+    const band=iw/B.length, bw=Math.min(56,band*.55);
+    B.forEach((b,j)=>{
+      const cx=m.l+band*j+band/2; let base=m.t+ih;
+      const segs=SEV.filter(sv=>s.aging[sv][j]>0);
+      segs.forEach((sv,k)=>{ const v=s.aging[sv][j], h=y(v), gap=k?2:0;
+        const p=el("path",{d:bar(cx-bw/2,base-h+gap,bw,h-gap,4,"up",k===segs.length-1),fill:css(SEVVAR[sv])},svg);
+        p.addEventListener("pointerenter",()=>{ const r=svg.getBoundingClientRect(); showTip(box,`${b} days &middot; ${sv}<br><b>${v}</b> open`, cx*r.width/W+plot.offsetLeft, (base-h)*r.height/H+plot.offsetTop); });
+        p.addEventListener("pointerleave",()=>hideTip(box));
+        base-=h; });
+      el("text",{x:cx,y:base-5,"text-anchor":"middle",class:"val"},svg).textContent=tot[j];
+      el("text",{x:cx,y:H-6,"text-anchor":"middle"},svg).textContent=b+" days";
+    });
+    table(box.querySelector(".t"),["Age (days)",...SEV,"Total"],B.map((b,j)=>[b,...SEV.map(sv=>s.aging[sv][j]),tot[j]]));
+  }
+
+  // Horizontal stacked bars: open issues by business line
+  function lines(selected){
+    const box=$("#c-lines"), plot=box.querySelector(".plot"); plot.innerHTML="";
+    const rows=Object.entries(D.open_by_line).map(([k,v])=>({k,v,t:SEV.reduce((a,s)=>a+v[s],0)})).sort((a,b)=>b.t-a.t);
+    const W=Math.max(plot.clientWidth,280), narrow=W<420, lw=narrow?104:132, rh=30, m={l:lw,r:34,t:4,b:4}, iw=W-m.l-m.r, H=m.t+m.b+rows.length*rh;
+    const max=niceMax(Math.max(...rows.map(r=>r.t),1));
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of open issues by business line and severity"},plot);
+    rows.forEach((r,i)=>{
+      const yy=m.t+i*rh+6, bh=rh-12, dim = selected!=="All business lines" && selected!==r.k;
+      const g=el("g",{opacity:dim?.3:1},svg);
+      const name = narrow ? r.k.replace("Wealth Management","Wealth Mgmt").replace("Commercial Lending","Commercial") : r.k;
+      el("text",{x:m.l-8,y:yy+bh/2+4,"text-anchor":"end",class:"lab"},g).textContent=name;
+      let x0=m.l; const segs=SEV.filter(s=>r.v[s]>0);
+      segs.forEach((s,k)=>{ const w=r.v[s]/max*iw, gap=k?2:0;
+        const p=el("path",{d:bar(x0+gap,yy,w-gap,bh,4,"right",k===segs.length-1),fill:css(SEVVAR[s])},g);
+        p.addEventListener("pointerenter",()=>{ const b=svg.getBoundingClientRect(); showTip(box,`${r.k} &middot; ${s}<br><b>${r.v[s]}</b> open`, (x0+w/2)*b.width/W+plot.offsetLeft, yy*b.height/H+plot.offsetTop); });
+        p.addEventListener("pointerleave",()=>hideTip(box));
+        x0+=w; });
+      el("text",{x:x0+6,y:yy+bh/2+4,class:"val"},g).textContent=r.t;
+    });
+    table(box.querySelector(".t"),["Business line",...SEV,"Total"],rows.map(r=>[r.k,...SEV.map(s=>r.v[s]),r.t]));
+  }
+
+  // Control results: one 100% bar with status colors, icon + label
+  function controls(s){
+    const box=$("#c-ctl"), plot=box.querySelector(".plot"); plot.innerHTML="";
+    const R=D.results, v=s.controls, tot=v.reduce((a,b)=>a+b,0)||1;
+    const COL=["--good","--warning","--critical"], ICO=["&#10003;","!","&#10005;"];
+    const W=Math.max(plot.clientWidth,280), H=40;
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Share of controls by latest test result"},plot);
+    let x0=0; const nz=R.map((_,i)=>i).filter(i=>v[i]>0);
+    nz.forEach((i,k)=>{ const w=v[i]/tot*W, gap=k?2:0;
+      const p=el("path",{d:bar(x0+gap,6,Math.max(w-gap,0),28,4,"right",k===nz.length-1),fill:css(COL[i])},svg);
+      if(k===0){ p.setAttribute("d", (()=>{ const r=4,x=x0,y=6,h=28,ww=Math.max(w,0); return `M${x+r},${y}H${x+ww}V${y+h}H${x+r}Q${x},${y+h} ${x},${y+h-r}V${y+r}Q${x},${y} ${x+r},${y}Z`; })()); }
+      p.addEventListener("pointerenter",()=>{ const b=svg.getBoundingClientRect(); showTip(box,`${R[i]}<br><b>${v[i]}</b> controls, ${fmtPct(v[i]/tot)}`, (x0+w/2)*b.width/W+plot.offsetLeft, 6*b.height/H+plot.offsetTop); });
+      p.addEventListener("pointerleave",()=>hideTip(box));
+      x0+=w; });
+    box.querySelector(".status-row").innerHTML = R.map((r,i)=>`<span><span class="ico" style="color:var(${i===0?"--good-ink":i===2?"--crit-ink":"--ink-2"})">${ICO[i]}</span>${r} <span class="num">${v[i]}</span> <span style="color:var(--ink-3)">(${fmtPct(v[i]/tot)})</span></span>`).join("");
+    table(box.querySelector(".t"),["Result","Controls","Share"],R.map((r,i)=>[r,v[i],fmtPct(v[i]/tot)]));
+  }
+
+  // Validation table
+  $("#checks").innerHTML = D.validation.checks.map(c=>`<tr><td class="mono" style="font-size:13px">${c.check}</td><td class="desc">${c.description}</td><td class="r">${c.exceptions}</td><td><span class="pill ${c.result.toLowerCase()}">${c.result==="PASS"?"&#10003; PASS":"&#10005; FAIL"}</span></td></tr>`).join("");
+
+  const sel=$("#bl");
+  sel.innerHTML = Object.keys(D.slices).map(k=>`<option>${k}</option>`).join("");
+  sevLegend();
+  function render(){ const k=sel.value, s=D.slices[k]; kpis(s.kpi); trend(s); aging(s); lines(k); controls(s); }
+  sel.addEventListener("change",render);
+  let rt; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(render,120); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+  render();
+})();
+
+(function(){
+  const R = window.RECON; if(!R) return;
+  const $ = s=>document.querySelector(s);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS="http://www.w3.org/2000/svg";
+  const el=(t,a={},p)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e;};
+  // Accounting format: 1,234.56 and (1,234.56) for negatives.
+  const money = c => { const v=Math.abs(c)/100, s=v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); return c<0 ? "("+s+")" : s; };
+  const n = v => v.toLocaleString("en-US");
+  $("#r-period").textContent = R.period;
+  const excLines = R.exceptions.reduce((a,e)=>a+e.lines,0);
+  $("#r-kpis").innerHTML = [
+    ["GL lines matched", n(R.gl_matched)+" of "+n(R.gl_lines), Math.round(R.gl_matched/R.gl_lines*100)+"% automatically"],
+    ["Bank lines matched", n(R.bank_matched)+" of "+n(R.bank_lines), Math.round(R.bank_matched/R.bank_lines*100)+"% automatically"],
+    ["Lines left, each with a reason", n(excLines), (()=>{ const u=R.exceptions.filter(e=>e.type.startsWith("No match")).reduce((a,e)=>a+e.lines,0); return u ? u+" to research" : "none unexplained"; })()],
+    ["Unreconciled difference", "$"+money(R.difference_cents), "adjusted bank = adjusted books"],
+  ].map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}</div><div class="d">${c}</div></div>`).join("");
+
+  function passes(){
+    const box=$("#r-pass"), plot=box.querySelector(".plot"); plot.innerHTML="";
+    const P=R.passes, W=Math.max(plot.clientWidth,260), lw=W<420?118:150, rh=34, H=P.length*rh, iw=W-lw-90;
+    const max=Math.max(...P.map(p=>p.gl),1);
+    const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Bar chart of GL lines matched by each pass"},plot);
+    P.forEach((p,i)=>{ const y=i*rh+7, h=rh-14, w=p.gl/max*iw, r=Math.min(4,h/2,w);
+      el("text",{x:lw-8,y:y+h/2+4,"text-anchor":"end",class:"lab"},svg).textContent=p.name.replace(/^\d\. /,"");
+      el("path",{d:`M${lw},${y}H${lw+w-r}Q${lw+w},${y} ${lw+w},${y+r}V${y+h-r}Q${lw+w},${y+h} ${lw+w-r},${y+h}H${lw}Z`,fill:css("--series-1")},svg);
+      el("text",{x:lw+w+6,y:y+h/2+4,class:"val"},svg).textContent=p.gl+(p.bank!==p.gl?` \u2192 ${p.bank} bank`:"");
+    });
+    const tb=document.createElement("details"); tb.className="tbl";
+    tb.innerHTML="<summary>View as table</summary><table><thead><tr><th>Pass</th><th>GL lines</th><th>Bank lines</th></tr></thead><tbody>"+P.map(p=>`<tr><td>${p.name}</td><td>${p.gl}</td><td>${p.bank}</td></tr>`).join("")+"</tbody></table>";
+    plot.appendChild(tb);
+  }
+  $("#r-exc").innerHTML = R.exceptions.map(e=>`<tr><td>${e.type}<span class="act">${e.action}</span></td><td class="r">${e.lines}</td><td class="r">${money(e.cents)}</td></tr>`).join("");
+
+  let html="", last="";
+  R.rec.forEach(r=>{
+    if(r.section!==last && r.section!=="Check"){ html+=`<tr class="head"><td colspan="2">${r.section==="Bank"?"Per bank":"Per books"}</td></tr>`; last=r.section; }
+    const cls = r.line.startsWith("Adjusted") ? "sub" : r.section==="Check" ? "diff" : "";
+    html+=`<tr class="${cls}"><td>${r.line}</td><td class="r">${money(r.amount_cents)}</td></tr>`;
+  });
+  $("#r-stmt").innerHTML = html;
+  $("#r-tie").innerHTML = R.difference_cents===0 ? "&#10003; Reconciled. Difference 0.00" : "&#10005; Not reconciled";
+  $("#r-note").textContent = `Scored against the answer key the generator writes (the matcher never sees it): ${n(R.score.correct)} of ${n(R.score.lines)} lines placed correctly this month, and ${n(R.tests.correct)} of ${n(R.tests.lines)} across ${R.tests.months} generated test months, every one reconciled to zero. Real data is messier; anything the rules cannot explain lands in "No match, no known reason" for review instead of being forced into a match.`;
+  passes();
+  let rt; addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(passes,120);});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",passes);
+})();
+</script>
 </body>
 </html>

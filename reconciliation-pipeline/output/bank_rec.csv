@@ -1,0 +1,15 @@
+section,line,amount_cents
+Bank,Balance per bank statement,63199989
+Bank,Add: deposits in transit,4179280
+Bank,Less: outstanding checks,-4189709
+Bank,Adjusted bank balance,63189560
+Books,Balance per general ledger,62820654
+Books,Less: bank service charge,-4500
+Books,Add: interest earned,31247
+Books,Less: NSF fee,-3500
+Books,Less: returned customer check (NSF),-185000
+Books,Less: wire fee,-27000
+Books,Correct: check amounts posted wrong (transposed digits),468000
+Books,Reverse: duplicate posting,89659
+Books,Adjusted book balance,63189560
+Check,Difference,0

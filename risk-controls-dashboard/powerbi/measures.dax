@@ -1,0 +1,83 @@
+// DAX measures for the Risk and Controls dashboard.
+// Model: see model.md. Tables load from output/clean/*.csv.
+// The web demo (build_site_data.py) computes the same numbers with the same definitions,
+// so the two can be reconciled line by line.
+
+// Reporting date. Everything is measured "as of" this date.
+As Of Date = DATE ( 2026, 11, 30 )
+
+// ---------- Issues ----------
+Open Issues =
+CALCULATE ( COUNTROWS ( fact_issues ), fact_issues[status] = "Open" )
+
+Past Due Issues =
+CALCULATE (
+    COUNTROWS ( fact_issues ),
+    fact_issues[status] = "Open",
+    fact_issues[due_date] < [As Of Date]
+)
+
+% Past Due =
+DIVIDE ( [Past Due Issues], [Open Issues] )
+
+High Severity Open =
+CALCULATE ( [Open Issues], fact_issues[severity] = "High" )
+
+Avg Days Open =
+AVERAGEX (
+    FILTER ( fact_issues, fact_issues[status] = "Open" ),
+    DATEDIFF ( fact_issues[opened_date], [As Of Date], DAY )
+)
+
+Issues Opened =
+CALCULATE ( COUNTROWS ( fact_issues ), USERELATIONSHIP ( fact_issues[opened_date], dim_date[date] ) )
+
+Issues Closed =
+CALCULATE ( COUNTROWS ( fact_issues ), USERELATIONSHIP ( fact_issues[closed_date], dim_date[date] ) )
+
+// Share of issues closed in the last 12 months that closed by their due date.
+Closed On Time % (12M) =
+VAR StartDate = EDATE ( [As Of Date], -12 ) + 1
+VAR ClosedInWindow =
+    FILTER (
+        fact_issues,
+        NOT ISBLANK ( fact_issues[closed_date] )
+            && fact_issues[closed_date] >= StartDate
+            && fact_issues[closed_date] <= [As Of Date]
+    )
+RETURN
+    DIVIDE (
+        COUNTROWS ( FILTER ( ClosedInWindow, fact_issues[closed_date] <= fact_issues[due_date] ) ),
+        COUNTROWS ( ClosedInWindow )
+    )
+
+// Aging bucket as a calculated column on fact_issues (open issues only).
+// Aging Bucket =
+// VAR d = DATEDIFF ( fact_issues[opened_date], DATE ( 2026, 11, 30 ), DAY )
+// RETURN
+//     IF ( fact_issues[status] <> "Open", BLANK (),
+//         SWITCH ( TRUE (), d <= 30, "0-30", d <= 90, "31-90", d <= 180, "91-180", "181+" ) )
+
+// ---------- Corrective actions ----------
+Open Actions =
+CALCULATE ( COUNTROWS ( fact_actions ), fact_actions[status] = "Open" )
+
+Past Due Actions =
+CALCULATE (
+    COUNTROWS ( fact_actions ),
+    fact_actions[status] = "Open",
+    fact_actions[due_date] < [As Of Date]
+)
+
+// ---------- Controls (RCSA) ----------
+Controls Tested =
+COUNTROWS ( fact_controls )
+
+% Controls Effective =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_controls ), fact_controls[test_result] = "Effective" ),
+    [Controls Tested]
+)
+
+Ineffective Controls =
+CALCULATE ( COUNTROWS ( fact_controls ), fact_controls[test_result] = "Ineffective" )

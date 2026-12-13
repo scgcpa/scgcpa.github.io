@@ -1,0 +1,9 @@
+check,description,exceptions,result
+duplicate_issue_id,Issue ID appears more than once,2,FAIL
+closed_before_opened,Close date is earlier than open date,6,FAIL
+missing_due_date,"Issue has no due date, so past-due status cannot be measured",4,FAIL
+closed_without_close_date,Status is Closed but there is no close date,3,FAIL
+open_with_close_date,Status is Open but a close date exists,0,PASS
+orphan_action,Corrective action points to an issue that does not exist,5,FAIL
+unknown_business_line,Issue or control maps to no business line,0,PASS
+action_after_issue_closed,Action completed after its issue was closed,15,FAIL

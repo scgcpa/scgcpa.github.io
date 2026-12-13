@@ -1,0 +1,36 @@
+check,record_id,detail
+duplicate_issue_id,ISS-00024,appears 2 times
+duplicate_issue_id,ISS-00483,appears 2 times
+closed_before_opened,ISS-00009,"opened 2024-12-24, closed 2024-12-14"
+closed_before_opened,ISS-00159,"opened 2025-08-05, closed 2025-07-15"
+closed_before_opened,ISS-00339,"opened 2026-02-02, closed 2026-01-24"
+closed_before_opened,ISS-00402,"opened 2026-04-11, closed 2026-03-12"
+closed_before_opened,ISS-00485,"opened 2026-07-01, closed 2026-06-15"
+closed_before_opened,ISS-00568,"opened 2026-09-13, closed 2026-09-06"
+missing_due_date,ISS-00253,"severity Medium, opened 2025-11-07"
+missing_due_date,ISS-00372,"severity Medium, opened 2026-03-12"
+missing_due_date,ISS-00373,"severity Low, opened 2026-03-13"
+missing_due_date,ISS-00585,"severity Medium, opened 2026-10-04"
+closed_without_close_date,ISS-00577,"status Closed, close date blank"
+closed_without_close_date,ISS-00581,"status Closed, close date blank"
+closed_without_close_date,ISS-00607,"status Closed, close date blank"
+orphan_action,ACT-90000,issue ISS-90000 not found
+orphan_action,ACT-90001,issue ISS-90001 not found
+orphan_action,ACT-90002,issue ISS-90002 not found
+orphan_action,ACT-90003,issue ISS-90003 not found
+orphan_action,ACT-90004,issue ISS-90004 not found
+action_after_issue_closed,ACT-00015,"action done 2025-02-07, issue closed 2024-12-14"
+action_after_issue_closed,ACT-00016,"action done 2025-02-07, issue closed 2024-12-14"
+action_after_issue_closed,ACT-00301,"action done 2025-10-24, issue closed 2025-07-15"
+action_after_issue_closed,ACT-00302,"action done 2025-09-21, issue closed 2025-07-15"
+action_after_issue_closed,ACT-00671,"action done 2026-07-19, issue closed 2026-01-24"
+action_after_issue_closed,ACT-00672,"action done 2026-07-28, issue closed 2026-01-24"
+action_after_issue_closed,ACT-00673,"action done 2026-07-27, issue closed 2026-01-24"
+action_after_issue_closed,ACT-00805,"action done 2026-06-25, issue closed 2026-03-12"
+action_after_issue_closed,ACT-00806,"action done 2026-05-19, issue closed 2026-03-12"
+action_after_issue_closed,ACT-00807,"action done 2026-06-15, issue closed 2026-03-12"
+action_after_issue_closed,ACT-00976,"action done 2026-08-27, issue closed 2026-06-15"
+action_after_issue_closed,ACT-00977,"action done 2026-08-27, issue closed 2026-06-15"
+action_after_issue_closed,ACT-01143,"action done 2026-11-10, issue closed 2026-09-06"
+action_after_issue_closed,ACT-01144,"action done 2026-11-29, issue closed 2026-09-06"
+action_after_issue_closed,ACT-01145,"action done 2026-09-28, issue closed 2026-09-06"

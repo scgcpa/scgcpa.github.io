@@ -1,0 +1,13 @@
+user_email,business_line_id
+risk.lead@example.com,1
+risk.lead@example.com,2
+risk.lead@example.com,3
+risk.lead@example.com,4
+risk.lead@example.com,5
+risk.lead@example.com,6
+retail.banking@example.com,1
+commercial.lending@example.com,2
+wealth.management@example.com,3
+treasury@example.com,4
+operations@example.com,5
+technology@example.com,6

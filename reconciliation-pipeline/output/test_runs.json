@@ -1,0 +1,68 @@
+{
+  "months": 10,
+  "lines": 6309,
+  "correct": 6309,
+  "all_reconciled": true,
+  "runs": [
+    {
+      "seed": 1,
+      "lines": 620,
+      "correct": 620,
+      "difference_cents": 0
+    },
+    {
+      "seed": 2,
+      "lines": 622,
+      "correct": 622,
+      "difference_cents": 0
+    },
+    {
+      "seed": 3,
+      "lines": 630,
+      "correct": 630,
+      "difference_cents": 0
+    },
+    {
+      "seed": 4,
+      "lines": 650,
+      "correct": 650,
+      "difference_cents": 0
+    },
+    {
+      "seed": 5,
+      "lines": 636,
+      "correct": 636,
+      "difference_cents": 0
+    },
+    {
+      "seed": 6,
+      "lines": 648,
+      "correct": 648,
+      "difference_cents": 0
+    },
+    {
+      "seed": 7,
+      "lines": 639,
+      "correct": 639,
+      "difference_cents": 0
+    },
+    {
+      "seed": 8,
+      "lines": 637,
+      "correct": 637,
+      "difference_cents": 0
+    },
+    {
+      "seed": 9,
+      "lines": 621,
+      "correct": 621,
+      "difference_cents": 0
+    },
+    {
+      "seed": 10,
+      "lines": 606,
+      "correct": 606,
+      "difference_cents": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+side,line_id,date,amount_cents,description,status,action
+GL,G0264,2026-11-05,-31147,CHECK CONSULTING GROUP,amount_difference,Correct the GL check amount to the cleared amount
+GL,G0371,2026-11-11,-89659,ACH PAYROLL TAXES IRS,duplicate_posting,Reverse the duplicate GL entry
+GL,G0322,2026-11-18,-612235,CHECK PARTS DISTRIBUTOR,amount_difference,Correct the GL check amount to the cleared amount
+GL,G0330,2026-11-19,-346109,CHECK CATERING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0333,2026-11-20,-22122,CHECK JANITORIAL SVCS,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0335,2026-11-23,-443860,CHECK CATERING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0338,2026-11-23,-188046,CHECK OFFICE SUPPLY CO,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0339,2026-11-24,-454307,CHECK PARTS DISTRIBUTOR,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0341,2026-11-24,-36043,CHECK SECURITY SERVICES,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0342,2026-11-24,-9798,CHECK LANDSCAPING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0344,2026-11-25,-13095,CHECK OFFICE SUPPLY CO,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0345,2026-11-25,-21173,CHECK PRINT SHOP,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0348,2026-11-25,-223343,CHECK CONSULTING GROUP,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0350,2026-11-25,-133983,CHECK LEGAL SERVICES,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0351,2026-11-26,-222529,CHECK SECURITY SERVICES,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0352,2026-11-26,-249285,CHECK MAINTENANCE CO,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0353,2026-11-26,-10042,CHECK PARTS DISTRIBUTOR,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0354,2026-11-26,-9333,CHECK SECURITY SERVICES,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0355,2026-11-26,-68032,CHECK LANDSCAPING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0356,2026-11-26,-289404,CHECK CATERING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0358,2026-11-26,-30521,CHECK CATERING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0359,2026-11-27,-30770,CHECK MAINTENANCE CO,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0361,2026-11-27,-80932,CHECK CATERING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0132,2026-11-30,282969,RECEIPT CUSTOMER L,deposit_in_transit,None. Confirm it clears in the first days of next month
+GL,G0133,2026-11-30,756876,RECEIPT CUSTOMER T,deposit_in_transit,None. Confirm it clears in the first days of next month
+GL,G0134,2026-11-30,1483585,RECEIPT CUSTOMER A,deposit_in_transit,None. Confirm it clears in the first days of next month
+GL,G0135,2026-11-30,238818,RECEIPT CUSTOMER A,deposit_in_transit,None. Confirm it clears in the first days of next month
+GL,G0136,2026-11-30,69194,RECEIPT CUSTOMER N,deposit_in_transit,None. Confirm it clears in the first days of next month
+GL,G0137,2026-11-30,1347838,RECEIPT CUSTOMER D,deposit_in_transit,None. Confirm it clears in the first days of next month
+GL,G0363,2026-11-30,-202876,CHECK MAINTENANCE CO,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0364,2026-11-30,-486981,CHECK JANITORIAL SVCS,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0365,2026-11-30,-30515,CHECK CONSULTING GROUP,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0366,2026-11-30,-8385,CHECK CONSULTING GROUP,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0367,2026-11-30,-249474,CHECK MAINTENANCE CO,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0368,2026-11-30,-34955,CHECK SECURITY SERVICES,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0369,2026-11-30,-50824,CHECK CATERING,outstanding_check,None. Should clear next month; follow up if older than 90 days
+GL,G0370,2026-11-30,-242972,CHECK SECURITY SERVICES,outstanding_check,None. Should clear next month; follow up if older than 90 days
+Bank,B0039,2026-11-02,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0057,2026-11-05,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0025,2026-11-06,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0037,2026-11-11,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0029,2026-11-13,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0053,2026-11-16,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0033,2026-11-18,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0047,2026-11-18,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0247,2026-11-18,-185000,RETURNED ITEM NSF,bank_item,Book a journal entry for the bank-only item
+Bank,B0248,2026-11-18,-3500,NSF FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0035,2026-11-19,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0041,2026-11-20,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0055,2026-11-20,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0043,2026-11-23,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0049,2026-11-23,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0051,2026-11-24,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0027,2026-11-25,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0045,2026-11-25,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0023,2026-11-27,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0031,2026-11-27,-1500,INCOMING WIRE FEE,bank_item,Book a journal entry for the bank-only item
+Bank,B0245,2026-11-30,-4500,MONTHLY SERVICE CHARGE,bank_item,Book a journal entry for the bank-only item
+Bank,B0246,2026-11-30,31247,INTEREST EARNED,bank_item,Book a journal entry for the bank-only item

@@ -1,0 +1,17 @@
+{
+  "gl_lines": 371,
+  "bank_lines": 247,
+  "gl_matched": 334,
+  "bank_matched": 223,
+  "gl_by_pass": {
+    "1. Check number": 96,
+    "2. Amount and date": 107,
+    "3. Batched deposit": 131
+  },
+  "bank_by_pass": {
+    "1. Check number": 96,
+    "2. Amount and date": 107,
+    "3. Batched deposit": 20
+  },
+  "difference_cents": 0
+}
